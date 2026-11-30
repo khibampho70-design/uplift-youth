@@ -69,7 +69,34 @@
     <section class="card" id="achievements"><h2>🏆 My Achievements</h2><p class="section-description">Earn badges by learning, setting goals and sharing progress.</p><h3 id="badgeCount">0 of 4 badges earned</h3><div class="badge-grid" id="badgeCollection"></div></section>
     <section class="card" id="certificate"><h2>🎓 My Achievement Certificate</h2><p id="certificateStatus" aria-live="polite">Complete all 3 activities to unlock your certificate!</p><div class="certificate-card" id="certificateCard" hidden><div class="certificate-award">🏆</div><h2>UPLIFT YOUTH</h2><h3>Certificate of Achievement</h3><p>This certificate is proudly presented to</p><p class="certificate-name" id="certificateName">Student</p><p>For successfully completing all three learning activities and showing commitment to personal growth and learning.</p><p><strong>Completion Date:</strong></p><p id="certificateDate"></p><p><strong>Keep learning. Keep growing. Build your future.</strong></p><p>Uplift Youth — Project Uplift</p></div><button class="button" id="printCertificateButton" type="button" onclick="printCertificate()" hidden>🖨️ Print / Save as PDF</button><p class="section-description">This is a personal project achievement certificate, not an accredited qualification.</p></section>
     <section class="card" id="leaderboard"><h2>🏆 Student Leaderboard</h2><p class="section-description">See how students are progressing on Uplift Youth!</p><div class="leaderboard-card"><h3>Top Learners</h3><div id="leaderboardList">Loading leaderboard...</div></div><p id="leaderboardMessage" aria-live="polite">Keep learning and earning XP!</p><p class="section-description">Alex, Jordan, Taylor and Sam are example students. This demo leaderboard is stored in this browser and is not shared with other users.</p></section>
-    <section class="card" id="learn"><h2>📚 Learn New Skills</h2><p>Start learning website development using free educational resources.</p><a class="button" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">Explore Free Coding Lessons</a></section>
+    <section class="card" id="learn">
+  <h2>📚 Learning Paths</h2>
+  <p>Choose a path, learn new skills, and build your future one lesson at a time.</p>
+
+  <div class="card">
+    <h3>🧮 Maths Mastery</h3>
+    <p>Build your mathematical skills from the basics to more advanced topics.</p>
+    <a class="button" href="https://www.khanacademy.org/math" target="_blank" rel="noopener noreferrer">Start Maths</a>
+  </div>
+
+  <div class="card">
+    <h3>💻 Coding & Technology</h3>
+    <p>Learn how websites work and develop your coding skills.</p>
+    <a class="button" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">Start Coding</a>
+  </div>
+
+  <div class="card">
+    <h3>💼 Entrepreneurship</h3>
+    <p>Learn business basics, problem-solving, marketing, and how to develop ideas.</p>
+    <a class="button" href="https://www.sba.gov/business-guide" target="_blank" rel="noopener noreferrer">Start Business Learning</a>
+  </div>
+
+  <div class="card">
+    <h3>🎤 Communication & Leadership</h3>
+    <p>Develop communication, teamwork, confidence, and leadership skills.</p>
+    <a class="button" href="https://www.toastmasters.org/" target="_blank" rel="noopener noreferrer">Explore Communication</a>
+  </div>
+</section>
     <section class="card" id="quiz"><h2>🧠 Interactive Maths Quiz</h2><p class="section-description">Test your Maths knowledge and see how much you've learned!</p><div id="quizQuestionArea"><h3 id="quizQuestionNumber">Question 1 of 5</h3><h3 id="quizQuestion">Loading question...</h3><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p><button class="button" type="button" id="quizNextButton" onclick="nextQuizQuestion()" hidden>Next Question →</button></div><div id="quizResult" hidden><h3>🏆 Quiz Completed!</h3><p id="quizFinalScore"></p><p id="quizFinalMessage"></p><button class="button" type="button" onclick="restartQuiz()">Try Again 🔄</button></div></section>
     <section class="card"><h2>🚀 Grow Your Future</h2><p>Learning, creativity and persistence can help you prepare for future opportunities.</p><ul><li>Learn digital skills.</li><li>Build personal projects.</li><li>Discover your interests.</li><li>Practise solving problems.</li></ul></section>
     <section class="card" id="opportunities"><h2>🌟 Explore Opportunities</h2><p class="section-description">Explore learning resources and suggested activities. Check programme details before applying.</p><label for="countrySelect">🌍 Choose your country:</label>
