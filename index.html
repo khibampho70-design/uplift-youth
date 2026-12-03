@@ -72,6 +72,8 @@
     <section class="card" id="learn">
   <h2>📚 Learning Paths</h2>
   <p>Choose a path, learn new skills, and build your future one lesson at a time.</p>
+      <h3>📊 My Learning Path Progress</h3>
+<div id="learningPathProgress"></div>
 
 <div class="card">
   <h3>🧮 Maths Mastery</h3>
@@ -98,6 +100,12 @@
   </details>
 
   <p>Complete this lesson and practise until you understand it.</p>
+  <button class="button" type="button"
+onclick="completeLearningLesson('maths-integers-1')">
+Mark Lesson Complete (+10 XP)
+</button>
+
+<p id="mathsLessonMessage" aria-live="polite"></p>
 
   <a class="button" href="https://www.khanacademy.org/math" target="_blank" rel="noopener noreferrer">More Maths Practice</a>
 </div>
@@ -153,7 +161,94 @@
   function readArray(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[]}catch(error){return[]}}
   function validCompletedActivities(){return readArray("completedActivities").filter(index=>Number.isInteger(index)&&index>=0&&index<trackerActivities.length)}
   function getBestQuizScore(){const saved=localStorage.getItem("bestQuizScore");const score=saved===null?0:Number(saved);return Number.isInteger(score)&&score>=0&&score<=mathsQuestions.length?score:0}
-  function calculateXP(){return validCompletedActivities().length*20+getBestQuizScore()*10}
+  
+// LEARNING PATH XP SYSTEM
+const learningPaths = [
+  {id:"maths", name:"🧮 Maths Mastery"},
+  {id:"coding", name:"💻 Coding & Technology"},
+  {id:"business", name:"💼 Entrepreneurship"},
+  {id:"leadership", name:"🎤 Communication & Leadership"}
+];
+
+const learningLessons = {
+  "maths-integers-1": {
+    path:"maths",
+    xp:10
+  }
+};
+
+function getCompletedLearningLessons(){
+  return readArray("upliftCompletedLessons")
+    .filter(id => Object.prototype.hasOwnProperty.call(learningLessons,id));
+}
+
+function getLearningPathXP(pathId){
+  return getCompletedLearningLessons().reduce((total,id)=>{
+    return total + (learningLessons[id].path === pathId ? learningLessons[id].xp : 0);
+  },0);
+}
+
+function getLearningPathLessonCount(pathId){
+  return Object.values(learningLessons)
+    .filter(lesson => lesson.path === pathId).length;
+}
+
+function calculateLearningPathXP(){
+  return getCompletedLearningLessons().reduce((total,id)=>{
+    return total + learningLessons[id].xp;
+  },0);
+}
+
+function calculateXP(){
+  return validCompletedActivities().length*20
+    + getBestQuizScore()*10
+    + calculateLearningPathXP();
+}
+
+function renderLearningPathProgress(){
+  const container = document.getElementById("learningPathProgress");
+  if(!container) return;
+
+  container.textContent = "";
+
+  learningPaths.forEach(path=>{
+    const completed = getCompletedLearningLessons()
+      .filter(id => learningLessons[id].path === path.id).length;
+
+    const total = getLearningPathLessonCount(path.id);
+    const item = document.createElement("p");
+
+    item.textContent = total === 0
+      ? path.name + ": 0 XP — Lessons coming soon"
+      : path.name + ": " + completed + " of " + total +
+        " lessons completed — " + getLearningPathXP(path.id) + " XP";
+
+    container.appendChild(item);
+  });
+}
+
+// COMPLETE A LESSON
+function completeLearningLesson(lessonId){
+  if(!learningLessons[lessonId]) return;
+
+  const completed = getCompletedLearningLessons();
+  const message = document.getElementById("mathsLessonMessage");
+
+  if(completed.includes(lessonId)){
+    message.textContent = "You have already completed this lesson. Your XP is safe!";
+
+    return;
+  }
+
+  completed.push(lessonId);
+
+  localStorage.setItem("upliftCompletedLessons",JSON.stringify(completed));
+
+  message.textContent = "🎉 Lesson completed! You earned 10 XP!";
+
+  renderDashboard();
+}
+
 
   // MOBILE NAVIGATION
   const menuToggle=document.getElementById("menuToggle");
@@ -224,7 +319,8 @@ function clearOpportunitySearch(){
 
   // CHALLENGE 9: LEARNING LEVELS
   function renderLearningLevel(){const xp=calculateXP();let level="🌱 Beginner";if(xp>=70)level="🏆 Advanced";else if(xp>=30)level="🚀 Intermediate";document.getElementById("dashboardLevel").textContent=level;document.getElementById("dashboardXP").textContent=xp+" XP"}
-
+renderLearningPathProgress();
+  
   // PERSONALIZED GREETING
   function welcomeVisitor(){const name=document.getElementById("visitorName").value.trim();const greeting=document.getElementById("personalGreeting");if(!name){greeting.textContent="Please enter your name first!";return}localStorage.setItem("visitorName",name);greeting.textContent="Welcome, "+name+"! Your future starts here. 🚀";document.getElementById("communityName").value=name;renderDashboard();checkCertificate()}
   const savedName=localStorage.getItem("visitorName");if(savedName){document.getElementById("personalGreeting").textContent="Welcome back, "+savedName+"! Your future starts here. 🚀";document.getElementById("visitorName").value=savedName;document.getElementById("communityName").value=savedName}
