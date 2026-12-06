@@ -108,6 +108,48 @@ Mark Lesson Complete (+10 XP)
 <p id="mathsLessonMessage" aria-live="polite"></p>
 
   <a class="button" href="https://www.khanacademy.org/math" target="_blank" rel="noopener noreferrer">More Maths Practice</a>
+  <h4>Lesson 2: Adding and Subtracting Integers</h4>
+
+<p>Integers are positive and negative whole numbers, including zero.</p>
+
+<h4>Part 1: Adding integers</h4>
+
+<p><strong>Rule 1:</strong> When the signs are different, subtract the smaller number from the bigger number. Keep the sign of the number with the bigger absolute value.</p>
+
+<p>Example: -5 + 8 = 3</p>
+<p>8 - 5 = 3, and 8 is positive, so the answer is 3.</p>
+
+<p><strong>Rule 2:</strong> When both numbers have the same sign, add them and keep their sign.</p>
+
+<p>Example: -4 + (-3) = -7</p>
+
+<h4>Part 2: Subtracting integers</h4>
+
+<p>Remember: Subtracting a number is the same as adding its opposite.</p>
+
+<p>Example: 6 - (-2) = 6 + 2 = 8</p>
+
+<h4>Practice Challenge</h4>
+
+<p>1. -7 + 10 = ?</p>
+<p>2. -4 + (-5) = ?</p>
+<p>3. 8 - (-3) = ?</p>
+
+<details>
+  <summary>Reveal the answers</summary>
+  <p>1. 3</p>
+  <p>2. -9</p>
+  <p>3. 11</p>
+</details>
+
+<p>Practise until you understand the rules.</p>
+
+<button class="button" type="button"
+onclick="completeLearningLesson('maths-integers-2')">
+Mark Lesson Complete (+10 XP)
+</button>
+
+<p id="mathsLesson2Message" aria-live="polite"></p>
 </div>
 
   
@@ -174,8 +216,18 @@ const learningLessons = {
   "maths-integers-1": {
     path:"maths",
     xp:10
+  },
+
+  "maths-integers-2": {
+    path:"maths",
+    xp:10
   }
 };
+  
+    
+    
+  
+
 
 function getCompletedLearningLessons(){
   return readArray("upliftCompletedLessons")
@@ -232,7 +284,11 @@ function completeLearningLesson(lessonId){
   if(!learningLessons[lessonId]) return;
 
   const completed = getCompletedLearningLessons();
-  const message = document.getElementById("mathsLessonMessage");
+  const messageId = lessonId === "maths-integers-2"
+  ? "mathsLesson2Message"
+  : "mathsLessonMessage";
+
+const message = document.getElementById(messageId);
 
   if(completed.includes(lessonId)){
     message.textContent = "You have already completed this lesson. Your XP is safe!";
