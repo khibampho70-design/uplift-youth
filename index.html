@@ -150,6 +150,56 @@ Mark Lesson Complete (+10 XP)
 </button>
 
 <p id="mathsLesson2Message" aria-live="polite"></p>
+ 
+<h4>Lesson 3: Multiplying and Dividing Integers</h4>
+
+<p>Today, you'll learn how to multiply and divide positive and negative numbers.</p>
+
+<h4>Part 1: Multiplying integers</h4>
+
+<p><strong>Rule 1:</strong> Same signs give a positive answer.</p>
+<p>Example: 3 × 2 = 6</p>
+<p>Example: (-3) × (-2) = 6</p>
+
+<p><strong>Rule 2:</strong> Different signs give a negative answer.</p>
+<p>Example: (-3) × 2 = -6</p>
+<p>Example: 3 × (-2) = -6</p>
+
+<h4>Part 2: Dividing integers</h4>
+
+<p>The same sign rules apply to division.</p>
+<ul>
+  <li>Same signs = positive answer.</li>
+  <li>Different signs = negative answer.</li>
+</ul>
+
+<p>Example: (-12) ÷ (-3) = 4</p>
+<p>Example: (-12) ÷ 3 = -4</p>
+
+<h4>Practice Challenge</h4>
+
+<p>1. (-4) × 3 = ?</p>
+<p>2. (-5) × (-2) = ?</p>
+<p>3. 20 ÷ (-4) = ?</p>
+<p>4. (-18) ÷ (-3) = ?</p>
+
+<details>
+  <summary>Reveal the answers</summary>
+  <p>1. -12</p>
+  <p>2. 10</p>
+  <p>3. -5</p>
+  <p>4. 6</p>
+</details>
+
+<p>Practise until you understand the rules.</p>
+
+<button class="button" type="button"
+onclick="completeLearningLesson('maths-integers-3')">
+Mark Lesson Complete (+10 XP)
+</button>
+
+<p id="mathsLesson3Message" aria-live="polite"></p>
+ 
 </div>
 
   
@@ -221,8 +271,23 @@ const learningLessons = {
   "maths-integers-2": {
     path:"maths",
     xp:10
+  },
+
+  "maths-integers-3": {
+    path:"maths",
+    xp:10
   }
 };
+  
+    
+    
+
+
+  
+    
+    
+  
+
   
     
     
@@ -284,9 +349,17 @@ function completeLearningLesson(lessonId){
   if(!learningLessons[lessonId]) return;
 
   const completed = getCompletedLearningLessons();
-  const messageId = lessonId === "maths-integers-2"
-  ? "mathsLesson2Message"
-  : "mathsLessonMessage";
+  let messageId = "mathsLessonMessage";
+
+if (lessonId === "maths-integers-2") {
+  messageId = "mathsLesson2Message";
+} else if (lessonId === "maths-integers-3") {
+  messageId = "mathsLesson3Message";
+}
+
+const message = document.getElementById(messageId);
+  
+  
 
 const message = document.getElementById(messageId);
 
