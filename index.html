@@ -345,38 +345,61 @@ function renderLearningPathProgress(){
 }
 
 // COMPLETE A LESSON
+
 function completeLearningLesson(lessonId){
   if(!learningLessons[lessonId]) return;
 
   const completed = getCompletedLearningLessons();
+
   let messageId = "mathsLessonMessage";
 
-if (lessonId === "maths-integers-2") {
-  messageId = "mathsLesson2Message";
-} else if (lessonId === "maths-integers-3") {
-  messageId = "mathsLesson3Message";
-}
+  if (lessonId === "maths-integers-2") {
+    messageId = "mathsLesson2Message";
+  } else if (lessonId === "maths-integers-3") {
+    messageId = "mathsLesson3Message";
+  }
 
-const message = document.getElementById(messageId);
-  
-  
-
-const message = document.getElementById(messageId);
+  const message = document.getElementById(messageId);
 
   if(completed.includes(lessonId)){
     message.textContent = "You have already completed this lesson. Your XP is safe!";
-
     return;
   }
 
   completed.push(lessonId);
-
-  localStorage.setItem("upliftCompletedLessons",JSON.stringify(completed));
+  localStorage.setItem("upliftCompletedLessons", JSON.stringify(completed));
 
   message.textContent = "🎉 Lesson completed! You earned 10 XP!";
 
   renderDashboard();
 }
+
+
+  
+
+  
+
+
+
+  
+  
+
+
+
+  
+    
+
+    
+  
+
+  
+
+  
+
+  
+
+  
+
 
 
   // MOBILE NAVIGATION
@@ -447,8 +470,20 @@ function clearOpportunitySearch(){
   function renderDashboard(){const name=localStorage.getItem("visitorName")||"";const goal=localStorage.getItem("learningGoal")||"";const skill=localStorage.getItem("learningSkill")||"";const bestScore=localStorage.getItem("bestQuizScore");const savedBestScore=bestScore===null?null:Number(bestScore);document.getElementById("dashboardQuizBest").textContent=savedBestScore===null||!Number.isInteger(savedBestScore)||savedBestScore<0||savedBestScore>mathsQuestions.length?"Not attempted yet":savedBestScore+" out of "+mathsQuestions.length;const completed=validCompletedActivities();const percentage=Math.round(completed.length/trackerActivities.length*100);document.getElementById("dashboardGreeting").textContent=name?"Welcome back, "+name+"! 👋":"📊 My Student Dashboard";document.getElementById("dashboardGoal").textContent=goal||"No goal saved yet";document.getElementById("dashboardSkill").textContent=skill||"No skill saved yet";document.getElementById("dashboardActivities").textContent=completed.length+" of "+trackerActivities.length;document.getElementById("dashboardProgressBar").style.width=percentage+"%";document.getElementById("dashboardPercentage").textContent=percentage+"% completed";document.getElementById("profileName").textContent=name||"Student";document.getElementById("profileAbout").textContent=name?"Welcome, "+name+"! Keep learning and building your future.":"Welcome! Start building your learning journey.";document.getElementById("profileGoal").textContent=goal||"No goal saved yet";document.getElementById("profileSkill").textContent=skill||"No skill saved yet";document.getElementById("profileActivities").textContent=completed.length+" of "+trackerActivities.length;renderLearningLevel();renderLeaderboard()}
 
   // CHALLENGE 9: LEARNING LEVELS
-  function renderLearningLevel(){const xp=calculateXP();let level="🌱 Beginner";if(xp>=70)level="🏆 Advanced";else if(xp>=30)level="🚀 Intermediate";document.getElementById("dashboardLevel").textContent=level;document.getElementById("dashboardXP").textContent=xp+" XP"}
-renderLearningPathProgress();
+  function renderLearningLevel(){
+  const xp = calculateXP();
+
+  let level = "🌱 Beginner";
+
+  if(xp >= 70) level = "🏆 Advanced";
+  else if(xp >= 30) level = "🚀 Intermediate";
+
+  document.getElementById("dashboardLevel").textContent = level;
+  document.getElementById("dashboardXP").textContent = xp + " XP";
+
+  renderLearningPathProgress();
+}
+
   
   // PERSONALIZED GREETING
   function welcomeVisitor(){const name=document.getElementById("visitorName").value.trim();const greeting=document.getElementById("personalGreeting");if(!name){greeting.textContent="Please enter your name first!";return}localStorage.setItem("visitorName",name);greeting.textContent="Welcome, "+name+"! Your future starts here. 🚀";document.getElementById("communityName").value=name;renderDashboard();checkCertificate()}
