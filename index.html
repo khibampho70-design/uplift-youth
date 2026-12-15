@@ -416,6 +416,86 @@
   }
 }
     
+.welcome-card {
+  padding: 30px;
+  border: 1px solid rgba(118, 87, 255, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(118, 87, 255, 0.09),
+    rgba(19, 201, 232, 0.04)
+  );
+}
+
+.welcome-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.welcome-icon {
+  font-size: 38px;
+}
+
+.welcome-heading h2 {
+  margin: 0 0 7px;
+  color: #8b70ff;
+}
+
+.welcome-heading p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.welcome-intro {
+  margin-bottom: 25px;
+}
+
+.welcome-intro h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.welcome-intro p {
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.welcome-form {
+  display: grid;
+  gap: 13px;
+}
+
+.welcome-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 13px;
+}
+
+.welcome-form .button {
+  width: 100%;
+  padding: 15px;
+}
+
+.welcome-greeting {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #8b70ff;
+}
+
+@media (max-width: 600px) {
+  .welcome-card {
+    padding: 22px;
+  }
+
+  .welcome-heading {
+    align-items: flex-start;
+  }
+}
+
+    
   </style>
 </head>
 <body>
@@ -473,16 +553,57 @@
       
     </header>
 
-    <section class="card">
-      <h2>🌍 Welcome to Uplift Youth</h2>
+   
+<section class="card welcome-card">
+
+  <div class="welcome-heading">
+    <span class="welcome-icon">🌍</span>
+    <div>
+      <h2>Welcome to Uplift Youth</h2>
       <p id="welcomeMessage">Welcome! Your future starts here.</p>
-      <label for="visitorName">What should we call you?</label>
-      <input type="text" id="visitorName" placeholder="Enter your name" maxlength="40">
-      <button class="button" type="button" onclick="welcomeVisitor()">Say Hello!</button>
-      <p id="personalGreeting" aria-live="polite"></p>
-      <p>Uplift Youth helps young people explore their interests, discover learning resources and build useful skills.</p>
-    </section>
-    <section class="card">
+    </div>
+  </div>
+
+  <div class="welcome-intro">
+    <h3>Your journey starts here.</h3>
+    <p>
+      Explore your interests, discover learning resources,
+      develop useful skills and take your next step towards
+      a brighter future.
+    </p>
+  </div>
+
+  <div class="welcome-form">
+    <label for="visitorName">What should we call you?</label>
+
+    <input
+      type="text"
+      id="visitorName"
+      class="welcome-input"
+      placeholder="Enter your name"
+      maxlength="40">
+
+    <button class="button" type="button" onclick="welcomeVisitor()">
+      Let's Get Started →
+    </button>
+  </div>
+
+  <p id="personalGreeting" class="welcome-greeting" aria-live="polite"></p>
+
+</section>
+
+<section class="card">
+ 
+      
+    
+      
+    
+
+      
+      
+      
+    
+    
   <h2>👤 Student Account</h2>
           <label for="accountName">Choose a username:</label>
       <input type="text" id="accountName" placeholder="Create a username" maxlength="30">
