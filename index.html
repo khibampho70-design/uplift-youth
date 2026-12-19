@@ -582,6 +582,140 @@
     padding: 17px;
   }
 }
+    
+const integerIslandQuestions = [
+  {
+    question: "What is -5 + 8?",
+    options: ["-13", "3", "13", "-3"],
+    answer: "3",
+    explanation: "Start at -5 and move 8 places to the right. You land on 3."
+  },
+  {
+    question: "What is -4 + (-5)?",
+    options: ["9", "-9", "1", "-1"],
+    answer: "-9",
+    explanation: "When adding two negative numbers, add their values and keep the negative sign."
+  },
+  {
+    question: "What is 8 - (-3)?",
+    options: ["5", "-11", "11", "-5"],
+    answer: "11",
+    explanation: "Subtracting a negative is the same as adding: 8 + 3 = 11."
+  },
+  {
+    question: "What is (-4) × 3?",
+    options: ["12", "-12", "-7", "7"],
+    answer: "-12",
+    explanation: "Different signs when multiplying give a negative answer."
+  },
+  {
+    question: "What is (-18) ÷ (-3)?",
+    options: ["-6", "6", "15", "-15"],
+    answer: "6",
+    explanation: "Dividing two numbers with the same sign gives a positive answer."
+  }
+];
+
+let integerIslandCurrentQuestion = 0;
+let integerIslandCorrectAnswers = 0;
+let integerIslandAnswered = false;
+
+function startIntegerIsland() {
+  const game = document.getElementById("integerIslandGame");
+  game.hidden = false;
+
+  integerIslandCurrentQuestion = 0;
+  integerIslandCorrectAnswers = 0;
+  integerIslandAnswered = false;
+
+  document.getElementById("integerIslandComplete").hidden = true;
+  showIntegerIslandQuestion();
+}
+
+function showIntegerIslandQuestion() {
+  const question = integerIslandQuestions[integerIslandCurrentQuestion];
+
+  document.getElementById("integerIslandFeedback").textContent = "";
+  document.getElementById("integerIslandNext").hidden = true;
+  document.getElementById("integerIslandScore").textContent =
+    "Questions completed: " + integerIslandCurrentQuestion + " of 5";
+
+  const questionHeading = document.querySelector(
+    "#integerIslandGame h4:nth-of-type(2)"
+  );
+
+  questionHeading.textContent =
+    "🧠 Challenge " + (integerIslandCurrentQuestion + 1);
+
+  document.querySelector("#integerIslandGame > p:nth-of-type(2)").textContent =
+    question.question;
+
+  const optionsContainer = document.getElementById("integerIslandOptions");
+  optionsContainer.textContent = "";
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button";
+    button.textContent = option;
+    button.style.margin = "5px";
+
+    button.addEventListener("click", () => checkIntegerIslandAnswer(option, button));
+
+    optionsContainer.appendChild(button);
+  });
+
+  integerIslandAnswered = false;
+}
+
+function checkIntegerIslandAnswer(selected, button) {
+  if (integerIslandAnswered) return;
+
+  integerIslandAnswered = true;
+
+  const question = integerIslandQuestions[integerIslandCurrentQuestion];
+  const feedback = document.getElementById("integerIslandFeedback");
+
+  const buttons = document.querySelectorAll("#integerIslandOptions button");
+  buttons.forEach(item => item.disabled = true);
+
+  if (selected === question.answer) {
+    integerIslandCorrectAnswers++;
+    feedback.textContent = "🎉 Correct! " + question.explanation;
+  } else {
+    feedback.textContent =
+      "Not quite! The correct answer is " + question.answer +
+      ". " + question.explanation;
+  }
+
+  document.getElementById("integerIslandScore").textContent =
+    "Questions completed: " + (integerIslandCurrentQuestion + 1) + " of 5";
+
+  document.getElementById("integerIslandNext").hidden = false;
+  document.getElementById("integerIslandNext").textContent =
+    integerIslandCurrentQuestion === 4 ? "Finish Mission 🏆" : "Next Challenge →";
+}
+
+function nextIntegerIslandQuestion() {
+  if (!integerIslandAnswered) return;
+
+  if (integerIslandCurrentQuestion < 4) {
+    integerIslandCurrentQuestion++;
+    showIntegerIslandQuestion();
+  } else {
+    finishIntegerIsland();
+  }
+}
+
+function finishIntegerIsland() {
+  document.getElementById("integerIslandOptions").textContent = "";
+  document.getElementById("integerIslandFeedback").textContent =
+    "You answered " + integerIslandCorrectAnswers + " out of 5 correctly!";
+
+  document.getElementById("integerIslandNext").hidden = true;
+  document.getElementById("integerIslandComplete").hidden = false;
+}
+
    
   </style>
 </head>
