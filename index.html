@@ -788,6 +788,68 @@
       <h3>📊 My Learning Path Progress</h3>
       <div id="learningPathProgress"></div>
 
+<div class="lesson-card integer-island">
+
+  <div class="island-header">
+    <span>🗺️ YOUR FIRST MATHS ADVENTURE</span>
+    <span>🌴</span>
+  </div>
+
+  <h3>🏝️ Integer Island</h3>
+
+  <p>
+    Welcome, explorer! Travel across Integer Island
+    and discover the secrets of positive and negative numbers.
+  </p>
+
+  <div class="island-mission">
+    <h4>⚔️ Mission 1: Integer Explorer</h4>
+    <p>Learn how integers work and test your Maths skills.</p>
+    <ul>
+      <li>📚 Learn the basics</li>
+      <li>🧠 Solve interactive challenges</li>
+      <li>🏆 Complete your mission</li>
+    </ul>
+  </div>
+
+  <button class="button" type="button"
+    onclick="startIntegerIsland()">
+    Start Adventure →
+  </button>
+
+  <div id="integerIslandGame" hidden>
+    <hr>
+    <h4>📚 Explorer Lesson: What are Integers?</h4>
+    <p>
+      Integers are positive and negative whole numbers,
+      including zero.
+    </p>
+    <p>Examples: -3, -2, -1, 0, 1, 2, 3.</p>
+
+    <h4>🧠 Challenge 1</h4>
+    <p>What is -5 + 8?</p>
+
+    <div id="integerIslandOptions"></div>
+    <p id="integerIslandFeedback" aria-live="polite"></p>
+    <p id="integerIslandScore">Questions completed: 0 of 5</p>
+    <button class="button" id="integerIslandNext"
+      type="button" onclick="nextIntegerIslandQuestion()" hidden>
+      Next Challenge →
+    </button>
+
+    <div id="integerIslandComplete" hidden>
+      <h3>🏆 Mission Complete!</h3>
+      <p>You have completed Integer Explorer!</p>
+      <button class="button" type="button"
+        onclick="completeLearningLesson('maths-integer-island-1')">
+        Claim 10 XP
+      </button>
+      <p id="integerIslandMessage" aria-live="polite"></p>
+    </div>
+  </div>
+
+</div>
+
       <div class="lesson-card">
         <h3>🧮 Maths Mastery</h3>
         <p>Build your mathematical skills from the basics to more advanced topics.</p>
